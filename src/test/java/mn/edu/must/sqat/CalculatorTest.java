@@ -53,9 +53,21 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("multiply: хоёр сөрөг тооны үржвэр эерэг")
+    void multiplyTwoNegatives() {
+        assertEquals(12, calc.multiply(-3, -4));
+    }
+
+    @Test
     @DisplayName("divide: энгийн хуваалт")
     void divideBasic() {
         assertEquals(5, calc.divide(10, 2));
+    }
+
+    @Test
+    @DisplayName("divide: хуваагдагч тэг")
+    void divideZeroDividend() {
+        assertEquals(0, calc.divide(0, 5));
     }
 
     @Test
