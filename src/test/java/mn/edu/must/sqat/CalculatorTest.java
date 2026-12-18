@@ -94,4 +94,22 @@ class CalculatorTest {
     void divideByNegativeOne() {
         assertEquals(-10, calc.divide(10, -1));
     }
+
+    @Test
+    @DisplayName("percentOf: энгийн хувь тооцоолох")
+    void percentOfBasic() {
+        assertEquals(50.0, calc.percentOf(25, 50), 0.001);
+    }
+
+    @Test
+    @DisplayName("percentOf: хуваагч тэг")
+    void percentOfZeroDenominator() {
+        assertEquals(0.0, calc.percentOf(10, 0), 0.001);
+    }
+
+    @Test
+    @DisplayName("percentOf: бутархай хувь")
+    void percentOfFraction() {
+        assertEquals(12.5, calc.percentOf(1, 8), 0.001);
+    }
 }
